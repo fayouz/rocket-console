@@ -27,6 +27,7 @@ export default defineAppConfig({
     ] as { label: string, icon?: string, to?: string, type?: 'label', exact?: boolean, exactQuery?: boolean, admin?: boolean }[],
     // Extra entries of the Administration menu.
     adminNavigation: [
+      { label: 'Accès', icon: 'i-lucide-user-check', to: '/acces' },
     ] as { label: string, icon: string, to: string, exactQuery?: boolean }[],
     // "Services & raccourcis" of the dashboard, besides the documentation, changelog and API.
     shortcuts: [] as { label: string, description: string, icon: string, to: string, admin?: boolean }[],
