@@ -31,3 +31,8 @@ export interface SignupResult {
   nextSteps: NextStep[]
   quote?: Quote
 }
+// Who uses which application (kept in Rocket Auth).
+export interface AccessApp { id: string, name: string, icon: string | null, url: string | null, restricted: boolean }
+export interface AccessPerson { id: string, name: string, email: string, enabled: boolean, admin: boolean, invited: boolean, self: boolean, editable: boolean, access: Record<string, { allowed: boolean, group: string | null }> }
+export interface AccessGrid { unavailable: string | null, apps: AccessApp[], people: AccessPerson[] }
+export interface Invitation { url: string, expiresAt: string }
