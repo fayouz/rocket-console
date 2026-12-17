@@ -2,7 +2,7 @@
 
 Toutes les évolutions notables de Rocket Console. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.4.0] - 2026-12-17
 
 ### Ajouté
 - **Administration → Accès** : qui utilise quelle application de la suite, et invitations par lien. Les accès sont gardés dans Rocket Auth ; il faut une version qui a `/oauth/suite/access`, et l'option « Peut gérer les accès » sur le client de la Console.
