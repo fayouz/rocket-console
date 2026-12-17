@@ -42,9 +42,16 @@ const inviting = ref(false)
 const sending = ref(false)
 const link = ref<Invitation | null>(null)
 const form = reactive({ firstName: '', lastName: '', email: '', apps: [] as string[] })
-// Only the restricted ones: everyone has the others.
-const choices = computed(() => (grid.value?.apps ?? []).filter(app => app.restricted).map(app => ({ value: app.id, label: app.name })))
-const open = computed(() => (grid.value?.apps ?? []).filter(app => !app.restricted).map(app => app.name).join(', '))
+const choices = computed(() => (grid.value?.apps ?? []).map(app => ({ value: app.id, label: app.name })))
+// Not ticked, but open to everyone: this person would enter them too.
+const leftOpen = computed(() => (grid.value?.apps ?? []).filter(app => !app.restricted && !form.apps.includes(app.id)))
+const restricting = ref(false)
+async function restrictLeftOpen() {
+  restricting.value = true
+  for (const app of leftOpen.value) await restrict(app.id, true)
+  restricting.value = false
+}
+const directory = computed(() => grid.value?.people.some(person => !person.editable) ?? false)
 function openInvite() {
   Object.assign(form, { firstName: '', lastName: '', email: '', apps: [] })
   inviting.value = true
@@ -163,16 +170,22 @@ async function copy() {
             <UFormField label="Email" required>
               <UInput v-model="form.email" type="email" required class="w-full" />
             </UFormField>
-            <UCheckboxGroup v-if="choices.length" v-model="form.apps" legend="Applications réservées" :items="choices" />
-            <p v-if="open" class="text-sm text-muted">
-              Ouvertes à tout le monde : {{ open }}.
-            </p>
+            <UCheckboxGroup v-model="form.apps" legend="Applications auxquelles cette personne a accès" :items="choices" />
+            <UAlert
+              v-if="form.apps.length && leftOpen.length"
+              color="warning"
+              variant="subtle"
+              icon="i-lucide-triangle-alert"
+              :title="`Aussi accessibles, car ouvertes à tout le monde : ${leftOpen.map(app => app.name).join(', ')}`"
+              :description="`Les réserver pour que cette personne n’y entre pas. Les personnes déjà inscrites gardent leur accès${directory ? ', sauf les comptes de l’annuaire' : ''}.`"
+              :actions="[{ label: 'Réserver ces applications', color: 'warning', variant: 'solid', loading: restricting, onClick: () => { restrictLeftOpen() } }]"
+            />
           </form>
         </template>
         <template #footer>
           <div class="flex w-full justify-end gap-2">
             <UButton label="Annuler" color="neutral" variant="ghost" @click="inviting = false" />
-            <UButton type="submit" form="invite" label="Créer l’invitation" :loading="sending" />
+            <UButton type="submit" form="invite" label="Créer l’invitation" :loading="sending" :disabled="!form.apps.length" />
           </div>
         </template>
       </UModal>
