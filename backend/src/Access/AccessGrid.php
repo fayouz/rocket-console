@@ -90,21 +90,30 @@ final class AccessGrid
     }
 
     /**
+     * The person gets these applications. The ones open to everyone stay open, to this person too: the page offers to
+     * restrict them before inviting.
+     *
      * @param list<string> $appIds
      *
      * @return array{url: string, expiresAt: string}
      */
     public function invite(User $actor, string $email, ?string $firstName, ?string $lastName, array $appIds): array
     {
+        if ([] === $appIds) {
+            throw new HttpException(422, 'Choisir au moins une application.');
+        }
+        $data = $this->auth->call($actor, 'GET');
+        $chosen = array_map(fn (string $appId) => $this->app($data, $appId), $appIds);
+        // Before any change: Rocket Auth would refuse the account at the very end.
+        if (\in_array(mb_strtolower($email), array_map(mb_strtolower(...), array_column($data['users'], 'email')), true)) {
+            throw new HttpException(409, 'Un compte utilise déjà cette adresse email : choisir ses accès dans le tableau.');
+        }
+
         $groups = [];
-        if ([] !== $appIds) {
-            $data = $this->auth->call($actor, 'GET');
-            foreach ($appIds as $appId) {
-                $app = $this->app($data, $appId);
-                if ([] !== $app['allowedGroups']) {
-                    $this->ensureGroup($actor, $app);
-                    $groups[] = self::group($appId);
-                }
+        foreach ($chosen as $app) {
+            if ([] !== $app['allowedGroups']) {
+                $this->ensureGroup($actor, $app);
+                $groups[] = self::group($app['clientId']);
             }
         }
 

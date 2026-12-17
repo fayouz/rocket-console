@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables de Rocket Console. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.4.1] - 2026-12-17
+
+### Modifié
+- **Inviter** : toutes les applications sont proposées, au lieu des seules réservées. Si une application non cochée est ouverte à tout le monde, la fenêtre le signale et propose de la réserver.
+
 ## [0.4.0] - 2026-12-17
 
 ### Ajouté

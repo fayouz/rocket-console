@@ -165,12 +165,18 @@ final class AccessTest extends WebTestCase
         $invitation = $this->api('POST', '/api/access/invitations', ['email' => 'bob@example.org', 'firstName' => 'Bob', 'apps' => ['rocket-place', 'rocket-workshop']], $this->jwt);
         $this->assertStatus(201);
         self::assertSame('https://auth.example.org/invitation#rai_test', $invitation['url']);
-        // An open application needs no group.
+        // An open application needs no group, and stays open.
         self::assertSame(['acces-place'], $this->users['new']['groups']);
+        self::assertSame([], $this->apps['rocket-workshop']['allowedGroups']);
+        self::assertSame([], $this->apps['rocket-console']['allowedGroups']);
         self::assertStringNotContainsString('rai_', json_encode(array_map(static fn (AuditLog $log) => $log->toArray(), $this->em()->getRepository(AuditLog::class)->findAll())));
 
-        $this->api('POST', '/api/access/invitations', ['email' => 'alice@example.org', 'apps' => []], $this->jwt);
+        $this->api('POST', '/api/access/invitations', ['email' => 'Alice@example.org', 'apps' => ['rocket-place']], $this->jwt);
         $this->assertStatus(409);
+        // Refused before any change.
+        self::assertSame([], $this->apps['rocket-workshop']['allowedGroups']);
+        $this->api('POST', '/api/access/invitations', ['email' => 'carol@example.org', 'apps' => []], $this->jwt);
+        $this->assertStatus(422);
         $this->api('POST', '/api/access/invitations', ['email' => 'nonsense', 'apps' => []], $this->jwt);
         $this->assertStatus(422);
         $this->api('POST', '/api/access/people/new/invitation', authorization: $this->jwt);
