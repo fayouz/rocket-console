@@ -2,7 +2,7 @@
 
 Toutes les évolutions notables de Rocket Console. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.4.2] - 2026-12-18
 
 ### Modifié
 - Dépôts et images sous l'organisation loussatech.
