@@ -20,15 +20,15 @@ permissions:
 jobs:
   backend:
     name: Backend (PHP)
-    uses: fayouz/rocket-core/.github/workflows/brick-backend.yml@v0.2.1
+    uses: loussatech/rocket-core/.github/workflows/brick-backend.yml@v0.2.1
 
   frontend:
     name: Frontend (Nuxt)
-    uses: fayouz/rocket-core/.github/workflows/brick-frontend.yml@v0.2.1
+    uses: loussatech/rocket-core/.github/workflows/brick-frontend.yml@v0.2.1
 
   docs:
     name: Docs (Nuxt Content)
-    uses: fayouz/rocket-core/.github/workflows/brick-frontend.yml@v0.2.1
+    uses: loussatech/rocket-core/.github/workflows/brick-frontend.yml@v0.2.1
     with:
       working-directory: docs
       build-script: generate
@@ -41,15 +41,15 @@ jobs:
     permissions:
       contents: read
       packages: write
-    # TODO: pin to the next rocket-core tag once fayouz/rocket-core#6 (docker-images.yml) is released.
-    uses: fayouz/rocket-core/.github/workflows/docker-images.yml@v0.3.1
+    # TODO: pin to the next rocket-core tag once loussatech/rocket-core#6 (docker-images.yml) is released.
+    uses: loussatech/rocket-core/.github/workflows/docker-images.yml@v0.3.1
 
   demo:
     name: Demo environment (compose)
     # Lent : lancé seulement à la demande (Actions › CI › Run workflow).
     if: github.event_name == 'workflow_dispatch'
     needs: [backend, frontend]
-    uses: fayouz/rocket-core/.github/workflows/brick-demo.yml@v0.2.1
+    uses: loussatech/rocket-core/.github/workflows/brick-demo.yml@v0.2.1
     with:
       front-url: http://localhost:4200
       docs-url: http://localhost:4201

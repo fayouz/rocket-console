@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e4b755348d40537a8bffd576a0805e5b",
+    "content-hash": "306dd7a7c0ae7a32802ccb96fdb43570",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -3901,12 +3901,12 @@
             "version": "v0.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fayouz/rocket-core.git",
+                "url": "https://github.com/loussatech/rocket-core.git",
                 "reference": "d3ae3b65a9b7a6756d399d17c0e115ce3036d72c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fayouz/rocket-core/zipball/d3ae3b65a9b7a6756d399d17c0e115ce3036d72c",
+                "url": "https://api.github.com/repos/loussatech/rocket-core/zipball/d3ae3b65a9b7a6756d399d17c0e115ce3036d72c",
                 "reference": "d3ae3b65a9b7a6756d399d17c0e115ce3036d72c",
                 "shasum": ""
             },
@@ -3968,8 +3968,8 @@
             ],
             "description": "The platform shared by the Rocket applications: accounts (local, LDAP, OpenID Connect), external applications and impersonation, dashboard, health checks, updates, standalone and suite modes.",
             "support": {
-                "source": "https://github.com/fayouz/rocket-core/tree/v0.3.1",
-                "issues": "https://github.com/fayouz/rocket-core/issues"
+                "source": "https://github.com/loussatech/rocket-core/tree/v0.3.1",
+                "issues": "https://github.com/loussatech/rocket-core/issues"
             },
             "time": "2026-09-28T20:15:42+00:00"
         },
