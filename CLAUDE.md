@@ -1,6 +1,6 @@
 # Rocket Console
 
-**Console d'exploitation SaaS** de la suite Rocket : une instance partagée, multi-comptes (chaque client = un compte, futur organisation Rocket Auth), briques vendues à la carte. Source de vérité du catalogue, des abonnements et des **droits** (entitlements) des comptes. Socle commun : [rocket-core](https://github.com/fayouz/rocket-core) (bundle `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de toucher comptes opérateurs, SSO, applications, tableau de bord ou mise en page.
+**Console d'exploitation SaaS** de la suite Rocket : une instance partagée, multi-comptes (chaque client = un compte, futur organisation Rocket Auth), briques vendues à la carte. Source de vérité du catalogue, des abonnements et des **droits** (entitlements) des comptes. Socle commun : [rocket-core](https://github.com/loussatech/rocket-core) (bundle `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de toucher comptes opérateurs, SSO, applications, tableau de bord ou mise en page.
 
 ## Repères
 - `app_id` `console`, jetons d'application `rco_…`, ports front 4200 · api 9200 · docs 4201. Base de dev : conteneur `rocket-console-db` (postgres:16-alpine, 127.0.0.1:55440, app/app), `.env.local` / `.env.test.local` non suivis.

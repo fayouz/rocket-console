@@ -2,7 +2,7 @@
 
 **Console d'exploitation SaaS** de la suite Rocket : une instance partagée pour tous les clients, briques vendues à la carte. Catalogue (briques, options, offres, règles de prix), comptes clients et membres, abonnements avec devis, **droits** (entitlements) lus par les briques et **clés de licence** signées pour les instances auto-hébergées. Tableau de bord MRR et journal d'audit. Pas encore de paiement.
 
-Stack : Symfony 8.1 + [rocket/core-bundle](https://github.com/fayouz/rocket-core), Nuxt 4 + layer `@rocket/core`, PostgreSQL 16.
+Stack : Symfony 8.1 + [rocket/core-bundle](https://github.com/loussatech/rocket-core), Nuxt 4 + layer `@rocket/core`, PostgreSQL 16.
 
 ## Démarrer
 
@@ -64,8 +64,8 @@ Publiées par la CI (workflow réutilisable `docker-images.yml` de rocket-core) 
 
 | Image | Contenu |
 | --- | --- |
-| `ghcr.io/fayouz/rocket-console-api` | API Symfony + worker (FrankenPHP Alpine, `composer --no-dev`, opcache, cible `prod` de `backend/Dockerfile`) |
-| `ghcr.io/fayouz/rocket-console-front` | Front Nuxt (`.output` seul, `node:22-alpine`, utilisateur `node`, cible `prod` de `frontend/Dockerfile`) |
+| `ghcr.io/loussatech/rocket-console-api` | API Symfony + worker (FrankenPHP Alpine, `composer --no-dev`, opcache, cible `prod` de `backend/Dockerfile`) |
+| `ghcr.io/loussatech/rocket-console-front` | Front Nuxt (`.output` seul, `node:22-alpine`, utilisateur `node`, cible `prod` de `frontend/Dockerfile`) |
 
 - Tags : `vX.Y.Z`, `X.Y.Z`, `X.Y`, `latest` (dernier tag) et `sha-<commit>` ; multi-arch `linux/amd64` + `linux/arm64` ; labels OCI (source, version, révision), SBOM et provenance.
 - Sur les PR et branches : build `linux/amd64` de validation + tests de fumée, jamais poussé.

@@ -7,6 +7,6 @@ export default defineAppConfig({
   },
   site: {
     title: 'Rocket Console',
-    repository: 'https://github.com/fayouz/rocket-console',
+    repository: 'https://github.com/loussatech/rocket-console',
   },
 })

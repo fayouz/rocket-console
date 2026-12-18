@@ -16,7 +16,7 @@ x-api-env: &api-env
   ROCKET_SECRETS_KEY: ${ROCKET_SECRETS_KEY:-}
   SETUP_TOKEN: ${SETUP_TOKEN:-}
   CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:?CORS_ALLOW_ORIGIN is required, e.g. ^https://console\.example\.org$$}
-  UPDATE_REPOSITORY: fayouz/rocket-console
+  UPDATE_REPOSITORY: loussatech/rocket-console
 
 services:
   database:
@@ -34,7 +34,7 @@ services:
       - database_data:/var/lib/postgresql/data
 
   api:
-    image: ghcr.io/fayouz/rocket-console-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-console-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       <<: *api-env
@@ -53,7 +53,7 @@ services:
     #   - traefik.http.services.rocket-console-api.loadbalancer.server.port=80
 
   worker:
-    image: ghcr.io/fayouz/rocket-console-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-console-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment: *api-env
     command: ["php", "bin/console", "messenger:consume", "async", "scheduler_default", "--time-limit=3900", "-vv"]
@@ -67,7 +67,7 @@ services:
       - api
 
   front:
-    image: ghcr.io/fayouz/rocket-console-front:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-console-front:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       NUXT_PUBLIC_API_BASE: ${PUBLIC_API_BASE:?PUBLIC_API_BASE is required, e.g. https://api.console.example.org}
